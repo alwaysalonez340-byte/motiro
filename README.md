@@ -1,3 +1,54 @@
+# Motirô — Preview local
+
+Este repositório contém uma página estática (UI de operação do bar "MOTIRÔ") pronta para visualização no navegador.
+
+**O que foi criado**
+- `index.html`: cópia da UI para visualização em `/workspaces/motiro/index.html`.
+- `preview.sh`: script para iniciar um servidor HTTP simples e visualizar localmente na porta `8000`.
+
+**Como visualizar localmente (passo a passo)**
+
+1. Entre na pasta do projeto:
+
+    `cd /workspaces/motiro`
+
+2. Torne o script executável (uma vez):
+
+    `chmod +x preview.sh`
+
+3. Inicie o servidor (duas opções):
+
+    - Usando o script criado:
+
+      `./preview.sh`
+
+    - Ou diretamente com Python 3:
+
+      `python3 -m http.server 8000`
+
+4. Abra no navegador:
+
+    `"$BROWSER" http://localhost:8000/index.html`
+
+    - Para ver a versão apenas-leitura (sem controles admin):
+      `"$BROWSER" http://localhost:8000/index.html?mode=viewer`
+
+**Arquivos importantes no repositório**
+- `index.html` — página estática gerada.
+- `preview.sh` — script para preview local.
+- `README.md` — (este arquivo) instruções para execução.
+
+**Notas técnicas e limitações**
+- A UI usa CDN para Tailwind e Font Awesome; portanto o preview precisa de conexão com a internet.
+- Estado (checklists, rotação) é salvo no `localStorage` do navegador — nada é persistido no servidor.
+
+**Próximos passos que posso fazer para você**
+- Iniciar o servidor aqui no contêiner e deixá-lo em background.
+- Adicionar um `Makefile` ou container Docker para preview mais robusto.
+- Publicar em um serviço estático (GitHub Pages, Netlify) e gerar o link público.
+
+Se quiser que eu execute algum dos próximos passos, me diga qual.
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
